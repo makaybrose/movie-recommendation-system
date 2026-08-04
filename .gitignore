@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+data/ratings.csv
+data/movies.csv
