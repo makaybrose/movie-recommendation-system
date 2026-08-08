@@ -94,78 +94,64 @@ selected_ratings = selected_ratings.merge(
 
 # 8. CREATE THE RATINGS MATRIX
 
-
 ratings_matrix = selected_ratings.pivot(
     index="userId",
     columns="title",
     values="rating"
 )
 
-print("\nOriginal Ratings Matrix:")
-print(ratings_matrix)
+# Save the original matrix before filling missing values
+raw_dataset = ratings_matrix.reset_index()
+raw_dataset = raw_dataset.rename(columns={"userId": "User"})
+
+raw_dataset.to_csv(
+    "data/raw_movie_ratings.csv",
+    index=False
+)
 
 
+# 9. CALCULATE USER AVERAGES
 
-# 9. CALCULATE MOVIE AVERAGES
-
-
-movie_averages = ratings_matrix.mean()
-
-print("\nAverage Rating for Each Movie:")
-print(movie_averages)
+user_averages = ratings_matrix.mean(axis=1)
 
 
+# 10. REPLACE NaN WITH USER AVERAGES
 
-# 10. REPLACE NaN WITH MOVIE AVERAGES
-
-
-ratings_matrix = ratings_matrix.fillna(movie_averages)
+clean_ratings_matrix = ratings_matrix.T.fillna(user_averages).T
 
 # Round values to 2 decimal places
-ratings_matrix = ratings_matrix.round(2)
-
-print("\nCompleted Ratings Matrix:")
-print(ratings_matrix)
-
-print("\nRatings Matrix Shape:")
-print(ratings_matrix.shape)
+clean_ratings_matrix = clean_ratings_matrix.round(2)
 
 
+# 11. CREATE FINAL CLEAN DATASET
 
-# 11. CREATE FINAL DATASET
+clean_dataset = clean_ratings_matrix.reset_index()
 
-
-final_dataset = ratings_matrix.reset_index()
-
-final_dataset = final_dataset.rename(
+clean_dataset = clean_dataset.rename(
     columns={"userId": "User"}
 )
 
 
+# 12. SAVE FINAL CLEAN DATASET
 
-# 12. SAVE FINAL DATASET
-
-
-final_dataset.to_csv(
-    "data/movie_ratings.csv",
+clean_dataset.to_csv(
+    "data/clean_movie_ratings.csv",
     index=False
 )
 
-print("\nFinal movie_ratings.csv created successfully!")
-
+print("\nClean movie ratings dataset created successfully!")
 
 
 # 13. VERIFY FINAL DATASET
 
-
 final_check = pd.read_csv(
-    "data/movie_ratings.csv"
+    "data/clean_movie_ratings.csv"
 )
 
-print("\nFinal Dataset:")
+print("\nClean Dataset:")
 print(final_check.head())
 
-print("\nFinal Dataset Shape:")
+print("\nClean Dataset Shape:")
 print(final_check.shape)
 
 print("\nNumber of missing values:")
