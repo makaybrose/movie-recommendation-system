@@ -30,4 +30,4 @@ def generate_recommendations(target_user_id, raw_matrix, clean_matrix, similarit
         predictions.append({"movie": movie_id, "predicted_rating": predicted_rating})
 
     predictions.sort(key=lambda x: x["predicted_rating"], reverse=True)
-    return predictions[:top_n]
+    return predictions

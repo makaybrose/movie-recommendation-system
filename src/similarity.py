@@ -30,4 +30,5 @@ def find_similar_users(clean_matrix,target_user_id):
         similarity_scores.append({"peer_user_id": peer_id, "similarity_score": score})
 
     similarity_scores.sort(key=lambda x: x["similarity_score"], reverse=True)
+    
     return similarity_scores
