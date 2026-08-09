@@ -1,4 +1,20 @@
-.venv/
+# Python
 __pycache__/
-data/ratings.csv
-data/movies.csv
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
